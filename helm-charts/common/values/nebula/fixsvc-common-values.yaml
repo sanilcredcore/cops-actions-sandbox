@@ -1,0 +1,19 @@
+namespace: nebula
+image: fixsvc:main
+service:
+  name: fixsvc
+  port: 4505
+  replicas: 2
+  startCommand: node ./dist/index.js
+env:
+  KEEP_ME: keep
+  PORT: "5432"
+  NEAR_MISS: "5432"
+  COPS_E2E_KEY2: value-two
+  COPS_E2E_KEY3: dev-only-placeholder
+secretProvider:
+  objects:
+    - objectName: fixsvc-existing
+      objectType: secretsmanager
+probe:
+  path: /healthcheck
