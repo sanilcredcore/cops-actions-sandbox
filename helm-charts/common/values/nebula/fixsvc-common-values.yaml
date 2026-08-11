@@ -7,7 +7,7 @@ service:
   startCommand: node ./dist/index.js
 env:
   KEEP_ME: keep
-  PORT: "5432"
+  PORT: 5432
   NEAR_MISS: "5432"
   COPS_E2E_KEY2: value-two
   COPS_E2E_KEY3: dev-only-placeholder
