@@ -7,7 +7,7 @@ service:
   startCommand: node ./dist/index.js
 env:
   KEEP_ME: keep
-  PORT: "5432"
+  PORT: 5432
 secretProvider:
   objects:
     - objectName: capsvc-c-existing
