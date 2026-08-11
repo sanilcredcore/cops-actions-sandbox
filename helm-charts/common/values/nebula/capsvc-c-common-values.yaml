@@ -1,0 +1,16 @@
+namespace: nebula
+image: capsvc-c:main
+service:
+  name: capsvc-c
+  port: 4505
+  replicas: 2
+  startCommand: node ./dist/index.js
+env:
+  KEEP_ME: keep
+  PORT: "5432"
+secretProvider:
+  objects:
+    - objectName: capsvc-c-existing
+      objectType: secretsmanager
+probe:
+  path: /healthcheck
